@@ -9,15 +9,16 @@ namespace cjson_test {
 
 namespace cjson {
 
-class Parser {
+class JsonParser {
 public:
     static Value parse(std::string_view json);
 
 private:
     friend class cjson_test::ParserTestAccessor;
 
+    static uint32_t parse_hex4(std::string_view s);
 
-    explicit Parser(std::string_view json) : json_(json), offset_(0) {}
+    explicit JsonParser(std::string_view json) : json_(json), offset_(0) {}
 
     std::string_view json_; // Zero-copy for input
     size_t offset_;

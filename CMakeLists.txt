@@ -12,13 +12,26 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic -Wconversion)
 endif()
 
+set(HEADER_FILES
+    include/Value.hpp
+    include/JsonParser.hpp
+    External/fast_float/fast_float.h
+)
+
+set(SRC_FILES
+    src/Value.cpp
+    src/JsonParser.cpp
+)
+
+
 add_library(cjson_lib STATIC
-    src/value.cpp
-    src/parser.cpp
+    ${SRC_FILES}
+    ${HEADER_FILES}
 )
 
 target_include_directories(cjson_lib PUBLIC 
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/External>
     $<INSTALL_INTERFACE:include>
 )
 

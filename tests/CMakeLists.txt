@@ -1,10 +1,9 @@
 include(GoogleTest)
 
 add_executable(test_number_parsing test_number_parsing.cpp)
-
-target_link_libraries(test_number_parsing PRIVATE 
-    cjson_lib 
-    GTest::gtest_main
-)
-
+target_link_libraries(test_number_parsing PRIVATE cjson_lib GTest::gtest_main)
 gtest_discover_tests(test_number_parsing)
+
+add_executable(test_hex4_parsing test_hex4_parsing.cpp)
+target_link_libraries(test_hex4_parsing PRIVATE cjson_lib GTest::gtest_main)
+gtest_discover_tests(test_hex4_parsing)

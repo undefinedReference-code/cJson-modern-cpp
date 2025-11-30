@@ -1,22 +1,10 @@
 #include <gtest/gtest.h>
-#include "parser.hpp"
-#include "value.hpp"
-
+#include "JsonParser.hpp"
+#include "Value.hpp"
+#include "parser_test_accessor.hpp"
 using namespace cjson;
 
-namespace cjson_test {
 
-class ParserTestAccessor {
-public:
-    static Value parse_number(std::string_view json) {
-        // frendaccessor
-        Parser p(json);
-        return p.parse_number();
-    }
-    
-};
-
-}
 
 void AssertParseNumber(const char *string, int expected_int, double expected_real)
 {
